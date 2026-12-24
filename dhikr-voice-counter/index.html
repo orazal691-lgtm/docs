@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b211b"><title>Dhikr — Voice Counter</title>
+<style>
+:root{color-scheme:dark;--bg:#071510;--panel:#10271f;--panel2:#153329;--line:#29483b;--gold:#d7b66d;--mint:#a9d8bd;--text:#f4f4e9;--muted:#a7b8ad;--red:#ff9b8d}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -15%,#1b4836 0,transparent 48%),var(--bg);color:var(--text);font:16px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+button,select,input{font:inherit}button{cursor:pointer}.wrap{width:min(960px,calc(100% - 32px));margin:auto;padding:28px 0 56px}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:34px}.brand{display:flex;align-items:center;gap:12px}.mark{width:44px;height:44px;border:1px solid #557563;border-radius:15px;display:grid;place-items:center;color:var(--gold);font-size:25px;background:#17382b}.brand strong{display:block;letter-spacing:.12em;font-size:13px}.brand small{color:var(--muted)}.theme{border:1px solid var(--line);background:var(--panel);color:var(--text);padding:9px 13px;border-radius:12px}
+.hero{text-align:center;margin:30px auto 26px}.eyebrow{color:var(--gold);letter-spacing:.22em;font-size:11px;font-weight:700}.hero h1{font-family:Georgia,serif;font-weight:500;font-size:clamp(38px,7vw,64px);line-height:1.1;margin:12px 0}.hero p{color:var(--muted);margin:0}
+.layout{display:grid;grid-template-columns:1.15fr .85fr;gap:18px}.card{background:linear-gradient(155deg,#153329,#0d211a);border:1px solid var(--line);border-radius:24px;padding:24px;box-shadow:0 18px 50px #0003}.counter{text-align:center}.select-label,.muted{color:var(--muted);font-size:13px}.select-wrap{margin:8px auto 20px;max-width:360px}select,input{width:100%;background:#091b14;color:var(--text);border:1px solid var(--line);padding:13px 14px;border-radius:12px;outline:none}select:focus,input:focus{border-color:var(--gold)}
+.arabic{font-family:"Noto Naskh Arabic","Amiri",serif;font-size:clamp(27px,5vw,38px);color:var(--gold);margin:12px 0 2px;direction:rtl}.translit{color:var(--muted);font-size:13px}
+.count{font-size:clamp(76px,13vw,112px);font-weight:650;letter-spacing:-.07em;line-height:1.15;margin:20px 0 12px;font-variant-numeric:tabular-nums}.targetline{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;margin:0 auto 8px;max-width:400px}.bar{height:7px;background:#29483b;border-radius:10px;overflow:hidden;max-width:400px;margin:auto}.bar span{display:block;height:100%;width:0;background:linear-gradient(90deg,#8fbda2,var(--gold));border-radius:10px;transition:width .25s}
+.actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:22px 0 8px}.btn{border:1px solid var(--line);border-radius:14px;padding:12px 18px;color:var(--text);background:#1b3a2d;font-weight:650}.btn.primary{background:var(--gold);color:#17251c;border-color:var(--gold)}.btn:active{transform:scale(.98)}.btn:disabled{opacity:.5;cursor:not-allowed}.tap{width:132px;height:132px;border-radius:50%;border:7px solid #426a54;background:radial-gradient(circle at 35% 30%,#2b6147,#17382b);color:var(--text);font-size:18px;font-weight:700;box-shadow:0 0 0 8px #d7b66d12,0 12px 30px #0005;margin:15px auto 0;display:grid;place-content:center}.tap span{font-size:11px;color:var(--mint);font-weight:500}
+.voice{display:flex;align-items:center;justify-content:center;gap:9px;margin:16px auto 0}.voice .btn{min-width:180px}.status{font-size:12px;color:var(--muted);min-height:20px;margin-top:10px}.dot{display:inline-block;width:7px;height:7px;background:var(--mint);border-radius:50%;margin-right:7px}.dot.live{background:#ff9b8d;box-shadow:0 0 0 4px #ff9b8d22}
+.side h2{font:500 23px Georgia,serif;margin:0 0 16px}.field{margin:14px 0}.field label{display:block;color:var(--muted);font-size:12px;margin-bottom:7px}.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}.stat{background:#091b14;border:1px solid var(--line);border-radius:15px;padding:14px}.stat strong{display:block;font-size:24px;font-variant-numeric:tabular-nums}.stat span{font-size:11px;color:var(--muted)}.tip{margin-top:16px;padding:13px;border-radius:14px;background:#d7b66d12;border:1px solid #d7b66d33;color:#e8d9b4;font-size:12px}.footer{text-align:center;color:#81958a;font-size:12px;margin-top:26px}.light{--bg:#f2f5ef;--panel:#fff;--panel2:#edf4ee;--line:#d5e2d8;--text:#183027;--muted:#60746a;background:radial-gradient(ellipse at 50% -15%,#d7eadc 0,transparent 48%),var(--bg);color:var(--text)}.light .card{background:linear-gradient(155deg,#fff,#edf4ee)}.light select,.light input,.light .stat{background:#f5f8f4;color:#183027}.light .btn{color:#183027;background:#e4eee6}.light .tap{color:#fff}.light .theme{color:#183027;background:#fff}
+@media(max-width:720px){.layout{grid-template-columns:1fr}.wrap{padding-top:18px}.hero{margin-top:18px}.card{padding:19px}.side{order:2}}
+</style></head>
+<body><main class="wrap">
+<header><div class="brand"><div class="mark">۞</div><div><strong>DHIKR</strong><small>Remember • Reflect • Repeat</small></div></div><button class="theme" id="themeBtn" aria-label="Toggle theme">☼ Theme</button></header>
+<section class="hero"><div class="eyebrow">A MOMENT OF REMEMBRANCE</div><h1>Let your heart remember.</h1><p>A calm space for your daily dhikr, one remembrance at a time.</p></section>
+<div class="layout">
+<section class="card counter">
+<div class="select-label">CHOOSE YOUR DHIKR</div><div class="select-wrap"><select id="dhikr">
+<option value="سُبْحَانَ اللّٰهِ" data-match="سبحان الله" data-trans="SubhanAllah">سُبْحَانَ اللّٰهِ — SubhanAllah</option>
+<option value="الْحَمْدُ لِلّٰهِ" data-match="الحمد لله" data-trans="Alhamdulillah">الْحَمْدُ لِلّٰهِ — Alhamdulillah</option>
+<option value="اللّٰهُ أَكْبَرُ" data-match="الله أكبر" data-trans="Allahu Akbar">اللّٰهُ أَكْبَرُ — Allahu Akbar</option>
+<option value="لَا إِلٰهَ إِلَّا اللّٰهُ" data-match="لا اله الا الله" data-trans="La ilaha illallah">لَا إِلٰهَ إِلَّا اللّٰهُ — La ilaha illallah</option>
+<option value="أَسْتَغْفِرُ اللّٰهَ" data-match="استغفر الله" data-trans="Astaghfirullah">أَسْتَغْفِرُ اللّٰهَ — Astaghfirullah</option>
+</select></div>
+<div class="arabic" id="arabic">سُبْحَانَ اللّٰهِ</div><div class="translit" id="translit">SubhanAllah</div>
+<div class="count" id="count" aria-live="polite">0</div>
+<div class="targetline"><span>YOUR PROGRESS</span><span id="progressText">0 / 33</span></div><div class="bar"><span id="progress"></span></div>
+<button class="tap" id="tap" aria-label="Add one dhikr">TAP <span>+1 COUNT</span></button>
+<div class="voice"><button class="btn primary" id="voiceBtn">🎙 Start voice count</button></div>
+<div class="status" id="status" role="status">Voice counting works in supported browsers. Allow microphone access when asked.</div>
+<div class="actions"><button class="btn" id="undo">↶ Undo</button><button class="btn" id="reset">Reset count</button></div>
+</section>
+<aside class="card side"><h2>Your session</h2>
+<div class="field"><label for="target">COUNT TARGET</label><input id="target" type="number" min="1" max="100000" value="33"></div>
+<div class="field"><label for="language">VOICE LANGUAGE</label><select id="language"><option value="ar-SA">Arabic</option><option value="en-US">English</option><option value="ml-IN">Malayalam</option></select></div>
+<div class="stats"><div class="stat"><strong id="today">0</strong><span>TODAY'S COUNT</span></div><div class="stat"><strong id="sessions">0</strong><span>DHIKR SESSIONS</span></div></div>
+<div class="tip">✦ Voice mode listens for the selected dhikr phrase and adds a count when it recognizes it. Recognition accuracy depends on your microphone, pronunciation and browser.</div>
+<div class="field" style="margin-top:18px"><button class="btn" id="soundBtn" style="width:100%">♪ Sound: On</button></div>
+</aside></div>
+<div class="footer">Made for mindful remembrance · Your count stays on this device</div>
+</main>
+<script>
+(()=>{'use strict';
+const $=id=>document.getElementById(id),key='dhikr-counter-v1',todayKey=new Date().toLocaleDateString();
+let count=0,history=[],daily={},sessions=0,sound=true,recognition=null,listening=false;
+try{const saved=JSON.parse(localStorage.getItem(key)||'{}');daily=saved.daily||{};sessions=saved.sessions||0;count=saved.day===todayKey?(saved.count||0):0}catch(e){}
+const save=()=>{try{localStorage.setItem(key,JSON.stringify({day:todayKey,count,daily,sessions}))}catch(e){}};
+const chosen=()=> $('dhikr').selectedOptions[0];
+const target=()=>Math.max(1,Number($('target').value)||33);
+function render(){ $('count').textContent=count;$('progressText').textContent=count+' / '+target();$('progress').style.width=Math.min(100,count/target()*100)+'%';$('today').textContent=(daily[todayKey]||0);$('sessions').textContent=sessions; }
+function beep(){if(!sound)return;try{const c=new (window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.frequency.value=660;g.gain.value=.035;o.start();o.stop(c.currentTime+.07);o.onended=()=>c.close()}catch(e){}}
+function add(n=1){if(!Number.isFinite(n)||n<1)return;history.push(count);count=Math.min(999999,count+n);daily[todayKey]=(daily[todayKey]||0)+n;render();save();beep()}
+function stopVoice(){if(recognition){try{recognition.stop()}catch(e){}}listening=false;$('voiceBtn').textContent='🎙 Start voice count';$('status').innerHTML='Voice counting stopped.'}
+function norm(s){return s.toLowerCase().replace(/[ًٌٍَُِّْٰـ]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/[^\p{L}\p{N}\s]/gu,' ').replace(/\s+/g,' ').trim()}
+function startVoice(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){$('status').textContent='Voice recognition is not available in this browser. Try a recent version of Chrome or Edge, or use the tap counter.';return}
+if(listening){stopVoice();return}recognition=new SR();recognition.lang=$('language').value;recognition.continuous=true;recognition.interimResults=false;recognition.maxAlternatives=3;
+recognition.onstart=()=>{listening=true;$('voiceBtn').textContent='■ Stop listening';$('status').innerHTML='<span class="dot live"></span>Listening… say the selected dhikr clearly.'};
+recognition.onresult=e=>{const phrase=norm(chosen().dataset.match);for(let i=e.resultIndex;i<e.results.length;i++){if(!e.results[i].isFinal)continue;const alternatives=Array.from(e.results[i]).map(x=>norm(x.transcript));let hits=0;for(const t of alternatives){if(t===phrase||t.includes(phrase)){hits=1;break}}if(hits)add(hits)}};
+recognition.onerror=e=>{$('status').textContent='Voice recognition: '+e.error+'. Check microphone permission and try again.'};
+recognition.onend=()=>{if(listening){try{recognition.start()}catch(e){stopVoice()}}};try{recognition.start()}catch(e){$('status').textContent='Could not start voice recognition. Please try again.'}
+}
+$('tap').addEventListener('click',()=>add());$('voiceBtn').addEventListener('click',startVoice);
+$('undo').addEventListener('click',()=>{if(!history.length)return;const previous=history.pop(),diff=count-previous;count=previous;daily[todayKey]=Math.max(0,(daily[todayKey]||0)-diff);render();save()});
+$('reset').addEventListener('click',()=>{if(!confirm('Reset this session count?'))return;daily[todayKey]=Math.max(0,(daily[todayKey]||0)-count);count=0;history=[];sessions++;render();save()});
+$('dhikr').addEventListener('change',()=>{$('arabic').textContent=chosen().value;$('translit').textContent=chosen().dataset.trans;history=[];if(listening){stopVoice();startVoice()}});
+$('target').addEventListener('input',render);$('language').addEventListener('change',()=>{if(listening){stopVoice();startVoice()}});
+$('soundBtn').addEventListener('click',()=>{sound=!sound;$('soundBtn').textContent='♪ Sound: '+(sound?'On':'Off')});
+$('themeBtn').addEventListener('click',()=>document.body.classList.toggle('light'));
+render();
+})();
+</script></body></html>

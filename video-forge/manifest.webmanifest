@@ -1,0 +1,10 @@
+{
+  "name": "Video Creator Studio",
+  "short_name": "Video Studio",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0c0d16",
+  "theme_color": "#10101c",
+  "description": "Create, edit and export videos in your browser.",
+  "icons": []
+}

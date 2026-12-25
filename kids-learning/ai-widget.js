@@ -7,3 +7,4 @@ form.onsubmit=async function(e){e.preventDefault();const input=document.getEleme
 try{const messages=Array.from(log.querySelectorAll('.kid-ai-bubble')).filter(x=>x!==wait).slice(-10).map(x=>({role:x.classList.contains('user')?'user':'assistant',content:x.textContent}));const response=await fetch('./api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:messages})});const data=await response.json();if(!response.ok)throw new Error(data.error||'AI service unavailable');wait.textContent=data.reply||'Please try again.';}catch(err){wait.textContent='Sorry! '+err.message;}finally{input.disabled=false;document.getElementById('kidAiSend').disabled=false;input.focus();}
 };
 }
+function kidVerseAiToggle(){const panel=document.getElementById('kidAiPanel');if(!panel)return;panel.classList.toggle('open');if(panel.classList.contains('open')){const input=document.getElementById('kidAiInput');if(input)input.focus();}}

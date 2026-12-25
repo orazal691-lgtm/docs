@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#7057ff"><meta name="description" content="KidVerse — playful learning adventures for curious kids.">
-<link rel="manifest" href="/manifest.json"><link rel="icon" href="/icon.svg">
+<link rel="manifest" href="./manifest.json"><link rel="icon" href="./icon.svg">
 <title>KidVerse — Learn, Play & Shine!</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap');
@@ -55,5 +55,5 @@ $('#installBtn').onclick=async()=>{if(installPrompt){installPrompt.prompt();awai
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;$('#installBtn').textContent='⬇ Install KidVerse'});
 $('#soundBtn').onclick=()=>{sound=!sound;$('#soundBtn').textContent='🔔 Sound: '+(sound?'On':'Off')};
 $('#modal').addEventListener('click',e=>{if(e.target.id==='modal')closeGame()});update();
-if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));
+if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 </script></body></html>

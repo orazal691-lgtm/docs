@@ -1,17 +1,17 @@
-# VideoForge — AI Video Prompt Studio
+# Video Creator Studio
 
-A responsive browser-based prompt builder for AI video creation. No account or API key required.
+Responsive, installable browser-based video workspace.
 
-## Features
-- Structured prompts for cinematic, comedy, Malayalam, anime, mystery, advertising, documentary and fantasy videos.
-- Configure language, duration, visual style, aspect ratio, camera and mood.
-- Extra creative direction and negative prompts.
-- Quick-start idea cards and Surprise Me generator.
-- Copy prompts or download as plain text.
-- Recent prompt history saved locally in the browser.
+## Functional now
+- Local media upload and preview
+- Video trim in/out markers, playback speed and preview filters
+- Browser-supported WebM recording export of the selected video preview
+- Local project settings, media session library and prompt drafts
+- AI video prompt builder, templates, copy/download
+- Dark/light theme and PWA shell
 
-## Run locally
-Open `index.html` in a modern browser. No build step or dependencies required.
+## Important limitations
+This static version does not include server-side accounts, cloud storage, secure admin roles, payments, multi-track compositing, FFmpeg rendering, AI video generation, speech/subtitle services, or 4K export. These require a backend, database/storage, and provider credentials. The UI explains these setup requirements rather than simulating them.
 
-## Deployment
-Static site, ready for Vercel. Set the project root to `video-forge` when deploying from the parent repository.
+## Deploy
+Static site. Publish the project root on Vercel. Open via HTTPS for PWA install and media APIs.

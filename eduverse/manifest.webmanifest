@@ -1,1 +1,54 @@
-{"name":"GALAXY EXPLORER — Explore Beyond Infinity","short_name":"Galaxy Explorer","start_url":"./","display":"standalone","background_color":"#070817","theme_color":"#070817","description":"Interactive space exploration and astronomy learning platform."}
+{
+  "name": "GALAXY EXPLORER — Explore Beyond Infinity",
+  "short_name": "GALAXY",
+  "description": "Explore planets, galaxies, astronomy facts and space missions with GALAXY EXPLORER.",
+  "id": "/",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#070817",
+  "theme_color": "#070817",
+  "categories": [
+    "education",
+    "science",
+    "reference"
+  ],
+  "icons": [
+    {
+      "src": "./icons/icon-192.svg",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-maskable-512.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Explore Solar System",
+      "short_name": "Solar System",
+      "url": "./#solar"
+    },
+    {
+      "name": "Discover Space",
+      "short_name": "Discover",
+      "url": "./#discover"
+    },
+    {
+      "name": "Learn Astronomy",
+      "short_name": "Learn",
+      "url": "./#learn"
+    }
+  ]
+}

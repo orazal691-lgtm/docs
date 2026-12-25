@@ -1,15 +1,15 @@
 {
   "name": "KidVerse — Learn, Play & Shine!",
   "short_name": "KidVerse",
-  "start_url": "/kids-learning/",
-  "scope": "/kids-learning/",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#e8e6ff",
   "theme_color": "#7057ff",
   "description": "Playful learning adventures for curious kids.",
   "icons": [
     {
-      "src": "/kids-learning/icon.svg",
+      "src": "./icon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any maskable"
